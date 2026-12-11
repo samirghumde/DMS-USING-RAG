@@ -1,5 +1,5 @@
 
-# 🚀 DOCUMENT MANAGEMENT SYSTEM USING RAG : All-in-One RAG Framework
+# 🚀 DMS USING RAG : All-in-One RAG Framework
 
 
 
