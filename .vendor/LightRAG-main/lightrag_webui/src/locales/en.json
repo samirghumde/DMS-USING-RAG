@@ -214,7 +214,7 @@
     "fetchRetriesExhausted": "Failed to load graph data. Use refresh to try again.",
     "graphBuildFailed": "Failed to render graph data. Use refresh to retry.",
     "statusDialog": {
-      "title": "LightRAG Server Settings",
+      "title": "DMS USING RAG Server Settings",
       "description": "View current system status and connection information"
     },
     "legend": "Legend",

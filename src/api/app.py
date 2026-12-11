@@ -61,7 +61,7 @@ def create_rag_engine(
 def create_app() -> FastAPI:
     """Create and configure the FastAPI application."""
     api = FastAPI(
-        title="Hybrid Multimodal RAG API",
+        title="DMS USING RAG Server API",
         description="Ingestion and hybrid vector + knowledge-graph retrieval endpoints.",
         version="1.4.1",
     )

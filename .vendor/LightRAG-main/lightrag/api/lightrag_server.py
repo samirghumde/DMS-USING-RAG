@@ -1722,7 +1722,7 @@ def create_app(args):
     webui_path = WEBUI_PATH
 
     base_description = (
-        "Providing API for LightRAG core, Web UI and Ollama Model Emulation"
+        "Providing API for DMS USING RAG core, Web UI and Ollama Model Emulation"
     )
     swagger_description = (
         base_description
@@ -1731,7 +1731,7 @@ def create_app(args):
     )
 
     app_kwargs = {
-        "title": "LightRAG Server API",
+        "title": "DMS USING RAG Server API",
         "description": swagger_description,
         "version": __api_version__,
         "openapi_url": "/openapi.json" if api_docs_enabled else None,
@@ -2643,7 +2643,7 @@ def create_app(args):
         return JSONResponse(
             {
                 "status": "healthy",
-                "service": "LightRAG Server",
+                "service": "DMS USING RAG Server",
                 "api_version": api_version_display,
                 "message": (
                     "WebUI assets are not bundled and API docs are disabled "
@@ -2665,7 +2665,7 @@ def create_app(args):
         return JSONResponse(
             {
                 "status": "healthy",
-                "service": "LightRAG Server",
+                "service": "DMS USING RAG Server",
                 "api_version": api_version_display,
                 "message": (
                     "The workspace query entry is not available: "
