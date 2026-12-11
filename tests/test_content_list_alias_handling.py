@@ -42,7 +42,7 @@ class ContentListAliasHandlingTests(unittest.TestCase):
         chunk = processor._apply_chunk_template(
             "table",
             {
-                "table_data": [["Method", "Score"], ["RAGAnything", "95.2"]],
+                "table_data": [["Method", "Score"], ["DMSUsingRAG", "95.2"]],
                 "table_caption": "Performance table",
                 "table_footnote": "Synthetic example",
             },
@@ -59,7 +59,7 @@ class ContentListAliasHandlingTests(unittest.TestCase):
             normalize_caption_list("Performance table"), ["Performance table"]
         )
         self.assertIn("| Method | Score |", chunk)
-        self.assertIn("| RAGAnything | 95.2 |", chunk)
+        self.assertIn("| DMSUsingRAG | 95.2 |", chunk)
         self.assertIn("Performance table", chunk)
         self.assertNotIn("P, e, r, f", chunk)
         self.assertIn("Synthetic example", chunk)

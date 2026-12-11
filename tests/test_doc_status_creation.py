@@ -23,7 +23,7 @@ class InMemoryJsonStorage:
 
 
 @pytest.fixture
-def raganything_modules():
+def dms_using_rag_modules():
     import src.indexing.vector_indexer as processor_module
     import src.utils.config as base_module
 
@@ -36,7 +36,7 @@ def raganything_modules():
 
 @pytest.mark.asyncio
 async def test_insert_text_content_with_multimodal_falls_back_for_old_lightrag(
-    raganything_modules,
+    dms_using_rag_modules,
 ):
     calls = []
 
@@ -60,7 +60,7 @@ async def test_insert_text_content_with_multimodal_falls_back_for_old_lightrag(
                 }
             )
 
-    await raganything_modules.utils.insert_text_content_with_multimodal_content(
+    await dms_using_rag_modules.utils.insert_text_content_with_multimodal_content(
         FakeLightRAG(),
         input="hello world",
         multimodal_content=[{"type": "image"}],
@@ -82,11 +82,11 @@ async def test_insert_text_content_with_multimodal_falls_back_for_old_lightrag(
 
 @pytest.mark.asyncio
 async def test_process_document_complete_bootstraps_doc_status(
-    raganything_modules,
+    dms_using_rag_modules,
     tmp_path,
 ):
-    processor_module = raganything_modules.processor
-    DocStatus = raganything_modules.base.DocStatus
+    processor_module = dms_using_rag_modules.processor
+    DocStatus = dms_using_rag_modules.base.DocStatus
 
     class FakeDocStatusStorage:
         def __init__(self):
@@ -157,11 +157,11 @@ async def test_process_document_complete_bootstraps_doc_status(
 
 @pytest.mark.asyncio
 async def test_image_only_document_falls_back_when_multimodal_flag_is_unsupported(
-    raganything_modules,
+    dms_using_rag_modules,
     tmp_path,
 ):
-    processor_module = raganything_modules.processor
-    DocStatus = raganything_modules.base.DocStatus
+    processor_module = dms_using_rag_modules.processor
+    DocStatus = dms_using_rag_modules.base.DocStatus
 
     class FakeDocStatusStorage:
         def __init__(self):
@@ -255,10 +255,10 @@ async def test_image_only_document_falls_back_when_multimodal_flag_is_unsupporte
 
 @pytest.mark.asyncio
 async def test_compatibility_multimodal_cache_prevents_repeat_processing(
-    raganything_modules,
+    dms_using_rag_modules,
 ):
-    processor_module = raganything_modules.processor
-    DocStatus = raganything_modules.base.DocStatus
+    processor_module = dms_using_rag_modules.processor
+    DocStatus = dms_using_rag_modules.base.DocStatus
 
     class FakeDocStatusStorage:
         def __init__(self):

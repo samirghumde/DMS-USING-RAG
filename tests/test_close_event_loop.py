@@ -1,7 +1,7 @@
-"""Tests for RAGAnything.close() event loop handling (issue #135).
+"""Tests for DMSUsingRAG.close() event loop handling (issue #135).
 
 Standalone test that reproduces the close() logic without importing the full
-RAGAnything module (which requires heavy deps like lightrag, dotenv, etc.).
+DMSUsingRAG module (which requires heavy deps like lightrag, dotenv, etc.).
 """
 
 import asyncio

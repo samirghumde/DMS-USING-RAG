@@ -32,8 +32,8 @@ class DocStatus(str, Enum):
 
 
 @dataclass
-class RAGAnythingConfig:
-    """Configuration class for RAGAnything with YAML and environment variable support."""
+class DMSUsingRAGConfig:
+    """Configuration class for DMSUsingRAG with YAML and environment variable support."""
 
     # Directory Configuration
     # ---
@@ -186,8 +186,8 @@ class RAGAnythingConfig:
         cls,
         config_path: Optional[str | Path] = None,
         env_path: Optional[str | Path] = None,
-    ) -> "RAGAnythingConfig":
-        """Build a RAGAnythingConfig from config.yaml with .env overrides."""
+    ) -> "DMSUsingRAGConfig":
+        """Build a DMSUsingRAGConfig from config.yaml with .env overrides."""
         settings = load_config(config_path=config_path, env_path=env_path)
         ingestion = settings.get("ingestion", {})
         multimodal = settings.get("multimodal", {})
@@ -324,7 +324,7 @@ __all__ = [
     "DEFAULT_CONFIG_PATH",
     "DEFAULT_ENV_PATH",
     "DocStatus",
-    "RAGAnythingConfig",
+    "DMSUsingRAGConfig",
     "load_yaml_config",
     "load_config",
 ]

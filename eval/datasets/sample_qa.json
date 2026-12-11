@@ -5,11 +5,11 @@
     {
       "id": "qa-001",
       "query_type": "hybrid_multimodal",
-      "question": "What parser backends does RAG-Anything support for document ingestion?",
-      "expected_answer": "RAG-Anything supports MinerU, Docling, and PaddleOCR parsers, as well as custom registered parsers.",
+      "question": "What parser backends does DMS USING RAG support for document ingestion?",
+      "expected_answer": "DMS USING RAG supports MinerU, Docling, and PaddleOCR parsers, as well as custom registered parsers.",
       "generated_answer": "",
       "evidence_pages": [],
-      "evidence_sources": ["RAG-Anything_Technical_Guide.pdf"]
+      "evidence_sources": ["README.md"]
     },
     {
       "id": "qa-002",

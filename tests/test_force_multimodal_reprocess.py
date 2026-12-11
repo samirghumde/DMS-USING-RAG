@@ -3,7 +3,7 @@
 This flag lets callers explicitly re-run multimodal (image/table/equation)
 processing for a document that was already marked complete, which is useful
 after swapping the underlying graph/vector storage backend (see
-https://github.com/HKUDS/RAG-Anything/issues/154). It defaults to False, so
+https://github.com/HKUDS/DMS USING RAG/issues/154). It defaults to False, so
 existing callers see no behavior change.
 """
 
@@ -31,7 +31,7 @@ class InMemoryJsonStorage:
 
 
 @pytest.fixture
-def raganything_modules():
+def dms_using_rag_modules():
     import src.indexing.vector_indexer as processor_module
     import src.utils.config as base_module
 
@@ -84,11 +84,11 @@ def _make_processor(processor_module, doc_status_records):
 
 @pytest.mark.asyncio
 async def test_default_behavior_still_skips_already_processed_document(
-    raganything_modules,
+    dms_using_rag_modules,
 ):
     """Regression guard: without the new flag, nothing changes."""
-    processor_module = raganything_modules.processor
-    DocStatus = raganything_modules.base.DocStatus
+    processor_module = dms_using_rag_modules.processor
+    DocStatus = dms_using_rag_modules.base.DocStatus
 
     processor = _make_processor(
         processor_module,
@@ -118,9 +118,9 @@ async def test_default_behavior_still_skips_already_processed_document(
 
 
 @pytest.mark.asyncio
-async def test_force_reprocess_bypasses_already_processed_check(raganything_modules):
-    processor_module = raganything_modules.processor
-    DocStatus = raganything_modules.base.DocStatus
+async def test_force_reprocess_bypasses_already_processed_check(dms_using_rag_modules):
+    processor_module = dms_using_rag_modules.processor
+    DocStatus = dms_using_rag_modules.base.DocStatus
 
     processor = _make_processor(
         processor_module,
@@ -154,9 +154,9 @@ async def test_force_reprocess_bypasses_already_processed_check(raganything_modu
 
 @pytest.mark.asyncio
 async def test_process_document_complete_forwards_force_flag(
-    raganything_modules, tmp_path
+    dms_using_rag_modules, tmp_path
 ):
-    processor_module = raganything_modules.processor
+    processor_module = dms_using_rag_modules.processor
 
     processor = _make_processor(processor_module, {})
     processor.config = types.SimpleNamespace(
@@ -203,9 +203,9 @@ async def test_process_document_complete_forwards_force_flag(
 
 @pytest.mark.asyncio
 async def test_process_document_complete_defaults_force_flag_to_false(
-    raganything_modules, tmp_path
+    dms_using_rag_modules, tmp_path
 ):
-    processor_module = raganything_modules.processor
+    processor_module = dms_using_rag_modules.processor
 
     processor = _make_processor(processor_module, {})
     processor.config = types.SimpleNamespace(
@@ -252,8 +252,8 @@ async def test_process_document_complete_defaults_force_flag_to_false(
 
 
 @pytest.mark.asyncio
-async def test_insert_content_list_forwards_force_flag(raganything_modules, tmp_path):
-    processor_module = raganything_modules.processor
+async def test_insert_content_list_forwards_force_flag(dms_using_rag_modules, tmp_path):
+    processor_module = dms_using_rag_modules.processor
 
     processor = _make_processor(processor_module, {})
     processor.config = types.SimpleNamespace(
@@ -290,11 +290,11 @@ async def test_insert_content_list_forwards_force_flag(raganything_modules, tmp_
 
 
 @pytest.mark.asyncio
-async def test_update_doc_status_with_chunks_deduplicates_ids(raganything_modules):
+async def test_update_doc_status_with_chunks_deduplicates_ids(dms_using_rag_modules):
     """Re-running processing for the same doc must not duplicate chunk ids
     in chunks_list/chunks_count, since chunk ids are content-derived and
     therefore identical across a force_reprocess run."""
-    processor_module = raganything_modules.processor
+    processor_module = dms_using_rag_modules.processor
 
     processor = _make_processor(
         processor_module,

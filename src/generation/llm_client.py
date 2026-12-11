@@ -621,7 +621,7 @@ class MetricsCallback(ProcessingCallback):
         """Return a human-readable summary of collected metrics."""
         m = self.metrics
         lines = [
-            "RAGAnything Processing Metrics",
+            "DMSUsingRAG Processing Metrics",
             "=" * 40,
             f"Documents processed : {m['documents_processed']}",
             f"Documents failed    : {m['documents_failed']}",

@@ -1752,7 +1752,7 @@ class AudioModalProcessor(BaseModalProcessor):
             except ImportError:
                 raise ImportError(
                     "faster-whisper is required for audio processing. "
-                    "Install it with: pip install raganything[audio] "
+                    "Install it with: pip install dms-using-rag[audio] "
                     "or: pip install faster-whisper"
                 )
 
@@ -2100,7 +2100,7 @@ def _load_cv2():
     except ImportError as e:
         raise ImportError(
             "opencv-python is required for video processing. "
-            "Install it with: pip install raganything[video] "
+            "Install it with: pip install dms-using-rag[video] "
             "or: pip install opencv-python"
         ) from e
     return cv2
@@ -2243,7 +2243,7 @@ class VideoModalProcessor(BaseModalProcessor):
         except ImportError:
             raise ImportError(
                 "scenedetect is required for video processing. "
-                "Install it with: pip install raganything[video] "
+                "Install it with: pip install dms-using-rag[video] "
                 "or: pip install scenedetect[opencv]"
             )
 
@@ -2303,7 +2303,7 @@ class VideoModalProcessor(BaseModalProcessor):
             return None
 
         # Unique temp name so concurrent extractions never collide
-        fd, frame_path = tempfile.mkstemp(suffix=".jpg", prefix="raganything_vframe_")
+        fd, frame_path = tempfile.mkstemp(suffix=".jpg", prefix="dms_using_rag_vframe_")
         os.close(fd)
         cv2.imwrite(frame_path, frame)
         return frame_path
@@ -2322,12 +2322,12 @@ class VideoModalProcessor(BaseModalProcessor):
         except ImportError:
             raise ImportError(
                 "moviepy is required for video audio extraction. "
-                "Install it with: pip install raganything[video] "
+                "Install it with: pip install dms-using-rag[video] "
                 "or: pip install moviepy"
             )
 
         # Unique temp name so concurrent video processing never overwrites it
-        fd, audio_path = tempfile.mkstemp(suffix=".wav", prefix="raganything_vaudio_")
+        fd, audio_path = tempfile.mkstemp(suffix=".wav", prefix="dms_using_rag_vaudio_")
         os.close(fd)
 
         try:

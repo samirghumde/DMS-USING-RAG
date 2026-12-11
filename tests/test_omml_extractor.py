@@ -1,4 +1,4 @@
-"""Tests for raganything.omml_extractor.
+"""Tests for dms_using_rag.omml_extractor.
 
 These tests build minimal in-memory DOCX archives and OMML XML fragments so
 the converter can be exercised end-to-end without requiring a real Word

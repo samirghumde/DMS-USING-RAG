@@ -1,5 +1,5 @@
 """
-Comprehensive tests for RAGAnything core modules.
+Comprehensive tests for DMSUsingRAG core modules.
 
 Covers: config, utils, base, batch_parser, and enhanced_markdown.
 Expands the project's test surface area significantly.
@@ -9,7 +9,7 @@ import pytest
 import base64
 from pathlib import Path
 
-from src.utils.config import RAGAnythingConfig
+from src.utils.config import DMSUsingRAGConfig
 from src.utils.config import DocStatus
 from src.ingestion.chunker import (
     separate_content,
@@ -41,10 +41,10 @@ class TestDocStatus:
         assert len(values) == len(set(values))
 
 
-# ── RAGAnythingConfig Tests ──────────────────────────────────────
+# ── DMSUsingRAGConfig Tests ──────────────────────────────────────
 
 
-class TestRAGAnythingConfig:
+class TestDMSUsingRAGConfig:
     def test_default_values(self, monkeypatch):
         # Clear environment overrides to make defaults deterministic
         for key in [
@@ -63,7 +63,7 @@ class TestRAGAnythingConfig:
         ]:
             monkeypatch.delenv(key, raising=False)
 
-        config = RAGAnythingConfig()
+        config = DMSUsingRAGConfig()
         assert config.parse_method == "auto"
         assert config.parser == "mineru"
         assert config.enable_image_processing is True
@@ -78,7 +78,7 @@ class TestRAGAnythingConfig:
         assert config.use_full_path is False
 
     def test_custom_values(self):
-        config = RAGAnythingConfig(
+        config = DMSUsingRAGConfig(
             working_dir="/tmp/custom",
             parser="docling",
             parse_method="ocr",
@@ -94,22 +94,22 @@ class TestRAGAnythingConfig:
         assert config.context_window == 3
 
     def test_supported_file_extensions_is_list(self):
-        config = RAGAnythingConfig()
+        config = DMSUsingRAGConfig()
         assert isinstance(config.supported_file_extensions, list)
         assert ".pdf" in config.supported_file_extensions
 
     def test_context_filter_content_types(self):
-        config = RAGAnythingConfig()
+        config = DMSUsingRAGConfig()
         assert isinstance(config.context_filter_content_types, list)
         assert "text" in config.context_filter_content_types
 
     def test_deprecated_mineru_parse_method(self):
-        config = RAGAnythingConfig(parse_method="ocr")
+        config = DMSUsingRAGConfig(parse_method="ocr")
         with pytest.warns(DeprecationWarning, match="deprecated"):
             _ = config.mineru_parse_method
 
     def test_deprecated_mineru_parse_method_setter(self):
-        config = RAGAnythingConfig()
+        config = DMSUsingRAGConfig()
         with pytest.warns(DeprecationWarning, match="deprecated"):
             config.mineru_parse_method = "txt"
         assert config.parse_method == "txt"

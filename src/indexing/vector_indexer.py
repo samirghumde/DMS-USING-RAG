@@ -156,7 +156,7 @@ async def insert_text_content_with_multimodal_content(
 
 # === Document & Multimodal Chunk Indexing Pipeline ===
 class ProcessorMixin(GraphIndexerMixin):
-    """ProcessorMixin class containing document processing functionality for RAGAnything"""
+    """ProcessorMixin class containing document processing functionality for DMSUsingRAG"""
 
     @staticmethod
     def _relevant_parser_kwargs(kwargs: Dict[str, Any]) -> Dict[str, Any]:
@@ -752,7 +752,7 @@ class ProcessorMixin(GraphIndexerMixin):
                 cache report it as complete. Defaults to False, which preserves
                 the original skip-if-already-processed behavior. Useful when the
                 underlying graph/vector storage backend was swapped (see
-                https://github.com/samirghumde/RAGAnything/issues/154) and multimodal
+                https://github.com/samirghumde/DMSUsingRAG/issues/154) and multimodal
                 entities/relations need to be re-written into the new backend.
         """
 
@@ -1586,7 +1586,7 @@ class ProcessorMixin(GraphIndexerMixin):
                 documents are skipped). This is useful after switching to a new
                 graph/vector storage backend, since a fresh backend will not yet
                 contain the multimodal entities/relations that were written to the
-                previous one (see https://github.com/samirghumde/RAGAnything/issues/154).
+                previous one (see https://github.com/samirghumde/DMSUsingRAG/issues/154).
                 Text content is unaffected by this flag.
             **kwargs: Additional parameters for parser (e.g., lang, device,
                 start_page, end_page, formula, table, backend, source,
@@ -2000,7 +2000,7 @@ class ProcessorMixin(GraphIndexerMixin):
                     async with pipeline_status_lock:
                         pipeline_status.update({"scan_disabled": False})
                         error_msg = (
-                            f"RAGAnything processing failed for {file_name}: {str(e)}"
+                            f"DMSUsingRAG processing failed for {file_name}: {str(e)}"
                         )
                         pipeline_status["latest_message"] = error_msg
                         pipeline_status["history_messages"].append(error_msg)
@@ -2020,10 +2020,10 @@ class ProcessorMixin(GraphIndexerMixin):
                     async with pipeline_status_lock:
                         pipeline_status.update({"scan_disabled": False})
                         pipeline_status["latest_message"] = (
-                            f"RAGAnything processing completed for {file_name}"
+                            f"DMSUsingRAG processing completed for {file_name}"
                         )
                         pipeline_status["history_messages"].append(
-                            f"RAGAnything processing completed for {file_name}"
+                            f"DMSUsingRAG processing completed for {file_name}"
                         )
                         pipeline_status["history_messages"].append(
                             "Now is allowed to scan"
@@ -2068,7 +2068,7 @@ class ProcessorMixin(GraphIndexerMixin):
                 documents are skipped). This is useful after switching to a new
                 graph/vector storage backend, since a fresh backend will not yet
                 contain the multimodal entities/relations that were written to the
-                previous one (see https://github.com/samirghumde/RAGAnything/issues/154).
+                previous one (see https://github.com/samirghumde/DMSUsingRAG/issues/154).
                 Text content is unaffected by this flag.
 
         Note:

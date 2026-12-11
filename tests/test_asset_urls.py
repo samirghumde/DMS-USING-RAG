@@ -62,9 +62,9 @@ def test_attach_respects_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     img.write_bytes(b"x")
 
     monkeypatch.setenv(
-        "RAGANYTHING_PUBLIC_ASSET_BASE_URL", "https://bucket.s3.amazonaws.com/proj"
+        "DMS_USING_RAG_PUBLIC_ASSET_BASE_URL", "https://bucket.s3.amazonaws.com/proj"
     )
-    monkeypatch.setenv("RAGANYTHING_PUBLIC_ASSET_STRIP_PREFIX", str(root.resolve()))
+    monkeypatch.setenv("DMS_USING_RAG_PUBLIC_ASSET_STRIP_PREFIX", str(root.resolve()))
 
     item: dict = {"type": "image", "img_path": str(img.resolve())}
     attach_public_media_urls(item)
@@ -74,8 +74,8 @@ def test_attach_respects_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
 
 
 def test_skips_when_already_http(monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("RAGANYTHING_PUBLIC_ASSET_BASE_URL", "https://x.com")
-    monkeypatch.setenv("RAGANYTHING_PUBLIC_ASSET_STRIP_PREFIX", "/var")
+    monkeypatch.setenv("DMS_USING_RAG_PUBLIC_ASSET_BASE_URL", "https://x.com")
+    monkeypatch.setenv("DMS_USING_RAG_PUBLIC_ASSET_STRIP_PREFIX", "/var")
 
     item = {"img_path": "https://cdn/a.png"}
     attach_public_media_urls(item)
@@ -90,8 +90,8 @@ def test_all_media_fields_documented():
 def test_warns_once_when_only_base_url_is_set(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ):
-    monkeypatch.setenv("RAGANYTHING_PUBLIC_ASSET_BASE_URL", "https://x.com")
-    monkeypatch.delenv("RAGANYTHING_PUBLIC_ASSET_STRIP_PREFIX", raising=False)
+    monkeypatch.setenv("DMS_USING_RAG_PUBLIC_ASSET_BASE_URL", "https://x.com")
+    monkeypatch.delenv("DMS_USING_RAG_PUBLIC_ASSET_STRIP_PREFIX", raising=False)
 
     item = {"img_path": "/var/rag/out/a.png"}
     with caplog.at_level(logging.WARNING, logger="src.ingestion.loader"):
@@ -107,8 +107,8 @@ def test_warns_once_when_only_base_url_is_set(
 def test_warns_once_when_only_strip_prefix_is_set(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ):
-    monkeypatch.delenv("RAGANYTHING_PUBLIC_ASSET_BASE_URL", raising=False)
-    monkeypatch.setenv("RAGANYTHING_PUBLIC_ASSET_STRIP_PREFIX", "/var")
+    monkeypatch.delenv("DMS_USING_RAG_PUBLIC_ASSET_BASE_URL", raising=False)
+    monkeypatch.setenv("DMS_USING_RAG_PUBLIC_ASSET_STRIP_PREFIX", "/var")
 
     item = {"img_path": "/var/a.png"}
     with caplog.at_level(logging.WARNING, logger="src.ingestion.loader"):
@@ -124,8 +124,8 @@ def test_warns_once_when_only_strip_prefix_is_set(
 def test_silent_when_neither_env_is_set(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ):
-    monkeypatch.delenv("RAGANYTHING_PUBLIC_ASSET_BASE_URL", raising=False)
-    monkeypatch.delenv("RAGANYTHING_PUBLIC_ASSET_STRIP_PREFIX", raising=False)
+    monkeypatch.delenv("DMS_USING_RAG_PUBLIC_ASSET_BASE_URL", raising=False)
+    monkeypatch.delenv("DMS_USING_RAG_PUBLIC_ASSET_STRIP_PREFIX", raising=False)
 
     item = {"img_path": "/var/a.png"}
     with caplog.at_level(logging.WARNING, logger="src.ingestion.loader"):

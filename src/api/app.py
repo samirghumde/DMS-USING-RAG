@@ -13,8 +13,8 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from src.generation.llm_client import build_models, check_ollama_reachable
-from src.retrieval.hybrid_fusion import RAGAnything
-from src.utils.config import PROJECT_ROOT, RAGAnythingConfig, load_config
+from src.retrieval.hybrid_fusion import DMSUsingRAG
+from src.utils.config import PROJECT_ROOT, DMSUsingRAGConfig, load_config
 
 VENDOR_LIGHTRAG_DIR = PROJECT_ROOT / ".vendor" / "LightRAG-main"
 if VENDOR_LIGHTRAG_DIR.is_dir() and str(VENDOR_LIGHTRAG_DIR) not in sys.path:
@@ -37,10 +37,10 @@ def create_rag_engine(
     working_dir: Optional[str] = None,
     parser: Optional[str] = None,
     config_path: Optional[str | Path] = None,
-) -> RAGAnything:
-    """Instantiate a configured `RAGAnything` pipeline from `config.yaml` and `.env`."""
+) -> DMSUsingRAG:
+    """Instantiate a configured `DMSUsingRAG` pipeline from `config.yaml` and `.env`."""
     settings = load_config(config_path=config_path)
-    rag_config = RAGAnythingConfig.from_yaml(config_path=config_path)
+    rag_config = DMSUsingRAGConfig.from_yaml(config_path=config_path)
     if working_dir:
         rag_config.working_dir = working_dir
     if parser:
@@ -49,7 +49,7 @@ def create_rag_engine(
     llm_func, vision_func, emb_func = build_models(settings)
     llm_model_name = settings.get("models", {}).get("llm_model", "qwen2.5:3b")
 
-    return RAGAnything(
+    return DMSUsingRAG(
         config=rag_config,
         llm_model_func=llm_func,
         vision_model_func=vision_func,
@@ -149,15 +149,15 @@ def _ensure_ollama_running(host: str) -> None:
     print(f"⚠️  Ollama did not respond at {host} within 5s; continuing startup.")
 
 
-def run_lightrag_server(host: Optional[str] = None, port: Optional[int] = None) -> None:
-    """Launch the LightRAG WebUI and API server."""
+def run_dms_server(host: Optional[str] = None, port: Optional[int] = None) -> None:
+    """Launch the DMS USING RAG WebUI and API server."""
     settings = load_config()
     resolved_host = host or settings["server"]["host"]
     resolved_port = port or settings["server"]["port"]
     working_dir = str(Path(settings["paths"]["processed_dir"]).resolve())
     input_dir = str(Path(settings["paths"]["raw_dir"]).resolve())
 
-    # Export resolved paths so LightRAG's parser/pipeline resolvers match DocumentManager
+    # Export resolved paths so parser/pipeline resolvers match DocumentManager
     os.environ["INPUT_DIR"] = input_dir
     os.environ["WORKING_DIR"] = working_dir
     os.environ.setdefault("LOG_DIR", working_dir)
@@ -173,7 +173,7 @@ def run_lightrag_server(host: Optional[str] = None, port: Optional[int] = None) 
     print(f"  API Swagger Docs: http://localhost:{resolved_port}/docs\n")
 
     sys.argv = [
-        "lightrag-server",
+        "dms-using-rag-server",
         "--host",
         str(resolved_host),
         "--port",
@@ -235,7 +235,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Hybrid Multimodal RAG CLI & API Runner"
     )
-    parser.add_argument("--server", action="store_true", help="Launch LightRAG API & WebUI server")
+    parser.add_argument("--server", action="store_true", help="Launch DMS USING RAG API & WebUI server")
     parser.add_argument("--api", action="store_true", help="Launch the FastAPI app via uvicorn")
     parser.add_argument("--host", default=None, help="Host address")
     parser.add_argument("--port", type=int, default=None, help="Server port")
@@ -273,11 +273,11 @@ def main() -> None:
             port=args.port or int(settings["server"]["port"]),
         )
     else:
-        run_lightrag_server(host=args.host, port=args.port)
+        run_dms_server(host=args.host, port=args.port)
 
 
 if __name__ == "__main__":
     main()
 
 
-__all__ = ["app", "create_app", "create_rag_engine", "run_lightrag_server", "process_and_query", "main"]
+__all__ = ["app", "create_app", "create_rag_engine", "run_dms_server", "process_and_query", "main"]

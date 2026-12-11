@@ -44,7 +44,7 @@ from src.ingestion.loader import (
     SUPPORTED_PARSERS,
     get_parser,
 )
-from src.utils.config import RAGAnythingConfig
+from src.utils.config import DMSUsingRAGConfig
 
 load_dotenv(dotenv_path=".env", override=False)
 
@@ -90,7 +90,7 @@ def deduplicate_and_rerank_context(
     return ranked[: max(1, top_k)]
 
 class QueryMixin:
-    """QueryMixin class containing query functionality for RAGAnything"""
+    """QueryMixin class containing query functionality for DMSUsingRAG"""
 
     @staticmethod
     def _fingerprint_local_file(file_path: str) -> str | None:
@@ -473,7 +473,7 @@ class QueryMixin:
         if not hasattr(self, "vision_model_func") or not self.vision_model_func:
             raise ValueError(
                 "VLM enhanced query requires vision_model_func. "
-                "Please provide a vision model function when initializing RAGAnything."
+                "Please provide a vision model function when initializing DMSUsingRAG."
             )
 
         # Ensure LightRAG is initialized
@@ -977,7 +977,7 @@ class QueryMixin:
         )
 
 @dataclass
-class RAGAnything(QueryMixin, ProcessorMixin, BatchMixin):
+class DMSUsingRAG(QueryMixin, ProcessorMixin, BatchMixin):
     """Multimodal Document Processing Pipeline - Complete document parsing and insertion pipeline"""
 
     # Core Components
@@ -994,7 +994,7 @@ class RAGAnything(QueryMixin, ProcessorMixin, BatchMixin):
     embedding_func: Optional[Callable] = field(default=None)
     """Embedding function for text vectorization."""
 
-    config: Optional[RAGAnythingConfig] = field(default=None)
+    config: Optional[DMSUsingRAGConfig] = field(default=None)
     """Configuration object, if None will create with environment variables."""
 
     # LightRAG Configuration
@@ -1038,7 +1038,7 @@ class RAGAnything(QueryMixin, ProcessorMixin, BatchMixin):
         """Post-initialization setup following LightRAG pattern"""
         # Initialize configuration if not provided
         if self.config is None:
-            self.config = RAGAnythingConfig()
+            self.config = DMSUsingRAGConfig()
 
         # Set working directory
         self.working_dir = self.config.working_dir
@@ -1058,7 +1058,7 @@ class RAGAnything(QueryMixin, ProcessorMixin, BatchMixin):
             self.logger.info(f"Created working directory: {self.working_dir}")
 
         # Log configuration info
-        self.logger.info("RAGAnything initialized with config:")
+        self.logger.info("DMSUsingRAG initialized with config:")
         self.logger.info(f"  Working directory: {self.config.working_dir}")
         self.logger.info(f"  Parser: {self.config.parser}")
         self.logger.info(f"  Parse method: {self.config.parse_method}")
@@ -1108,7 +1108,7 @@ class RAGAnything(QueryMixin, ProcessorMixin, BatchMixin):
             pass
 
     def _create_context_config(self) -> ContextConfig:
-        """Create context configuration from RAGAnything config"""
+        """Create context configuration from DMSUsingRAG config"""
         return ContextConfig(
             context_window=self.config.context_window,
             context_mode=self.config.context_mode,
@@ -1168,7 +1168,7 @@ class RAGAnything(QueryMixin, ProcessorMixin, BatchMixin):
             if not audio_deps_available():
                 self.logger.warning(
                     "enable_audio_processing=True but audio dependencies are missing. "
-                    "Install them with: pip install raganything[audio]. "
+                    "Install them with: pip install dms-using-rag[audio]. "
                     "Audio content will fall back to the generic processor."
                 )
             else:
@@ -1182,7 +1182,7 @@ class RAGAnything(QueryMixin, ProcessorMixin, BatchMixin):
             if not video_deps_available():
                 self.logger.warning(
                     "enable_video_processing=True but video dependencies are missing. "
-                    "Install them with: pip install raganything[video]. "
+                    "Install them with: pip install dms-using-rag[video]. "
                     "Video content will fall back to the generic processor."
                 )
             else:
@@ -1395,13 +1395,13 @@ class RAGAnything(QueryMixin, ProcessorMixin, BatchMixin):
 
         Example usage:
             try:
-                rag_anything = RAGAnything(...)
-                await rag_anything.process_file("document.pdf")
+                dms_using_rag = DMSUsingRAG(...)
+                await dms_using_rag.process_file("document.pdf")
                 # ... other operations ...
             finally:
                 # Always finalize storages to clean up resources
-                if rag_anything:
-                    await rag_anything.finalize_storages()
+                if dms_using_rag:
+                    await dms_using_rag.finalize_storages()
 
         Note:
             - This method is automatically called in __del__ when the object is destroyed
@@ -1430,7 +1430,7 @@ class RAGAnything(QueryMixin, ProcessorMixin, BatchMixin):
             # Run all finalization tasks concurrently
             if tasks:
                 await asyncio.gather(*tasks)
-                self.logger.info("Successfully finalized all RAGAnything storages")
+                self.logger.info("Successfully finalized all DMSUsingRAG storages")
             else:
                 self.logger.debug("No storages to finalize")
 
@@ -1615,5 +1615,5 @@ class RAGAnything(QueryMixin, ProcessorMixin, BatchMixin):
 __all__ = [
     "deduplicate_and_rerank_context",
     "QueryMixin",
-    "RAGAnything",
+    "DMSUsingRAG",
 ]

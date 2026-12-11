@@ -772,14 +772,14 @@ DEFAULT_QUEUE_STATS_MIN_PUBLISH_INTERVAL = 0.1
 # Logging configuration defaults
 DEFAULT_LOG_MAX_BYTES = 10485760  # Default 10MB
 DEFAULT_LOG_BACKUP_COUNT = 5  # Default 5 backups
-DEFAULT_LOG_FILENAME = "lightrag.log"  # Default log filename
+DEFAULT_LOG_FILENAME = "dms_using_rag.log"  # Default log filename
 
 # Ollama server configuration defaults
-DEFAULT_OLLAMA_MODEL_NAME = "lightrag"
+DEFAULT_OLLAMA_MODEL_NAME = "dms_using_rag"
 DEFAULT_OLLAMA_MODEL_TAG = "latest"
 DEFAULT_OLLAMA_MODEL_SIZE = 7365960935
 DEFAULT_OLLAMA_CREATED_AT = "2024-01-15T00:00:00Z"
-DEFAULT_OLLAMA_DIGEST = "sha256:lightrag"
+DEFAULT_OLLAMA_DIGEST = "sha256:dms_using_rag"
 
 # Upper bound on the doc-id samples surfaced by the custom-chunk rollback
 # report. The rollback sweep is paged, so it must not accumulate one entry per

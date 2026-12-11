@@ -13,7 +13,7 @@ from src.ingestion.chunker import build_shared_chunk_id, chunk_text_with_ids
 from src.retrieval.graph_search import GraphSearch
 from src.retrieval.hybrid_fusion import deduplicate_and_rerank_context
 from src.retrieval.vector_search import VectorSearch
-from src.utils.config import PROJECT_ROOT, RAGAnythingConfig, load_config
+from src.utils.config import PROJECT_ROOT, DMSUsingRAGConfig, load_config
 
 
 def test_load_config_reads_yaml_and_env_overrides(monkeypatch, tmp_path):
@@ -34,7 +34,7 @@ def test_load_config_reads_yaml_and_env_overrides(monkeypatch, tmp_path):
     assert cfg["retrieval"]["graph_traversal_depth"] == 3
 
 
-def test_raganything_config_from_yaml(monkeypatch, tmp_path):
+def test_dms_using_rag_config_from_yaml(monkeypatch, tmp_path):
     cfg_file = tmp_path / "config.yaml"
     cfg_file.write_text(
         "paths:\n  processed_dir: './custom_proc'\ningestion:\n  parser: 'docling'\n",
@@ -43,7 +43,7 @@ def test_raganything_config_from_yaml(monkeypatch, tmp_path):
     monkeypatch.delenv("WORKING_DIR", raising=False)
     monkeypatch.delenv("PARSER", raising=False)
 
-    rag_cfg = RAGAnythingConfig.from_yaml(
+    rag_cfg = DMSUsingRAGConfig.from_yaml(
         config_path=cfg_file, env_path=tmp_path / "missing.env"
     )
     assert rag_cfg.working_dir == "./custom_proc"

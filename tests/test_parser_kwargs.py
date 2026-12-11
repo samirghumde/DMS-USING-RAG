@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Parser Validation Test Script for RAG-Anything (Pytest)
+Parser Validation Test Script for DMS USING RAG (Pytest)
 
 This script validates the environment variable propagation and
 argument validation logic for both MineruParser and DoclingParser.
@@ -13,7 +13,7 @@ exercise the Python-API path through DocumentConverter mocks instead of
 subprocess mocks.
 
 Requirements:
-- RAG-Anything package
+- DMS USING RAG package
 - pytest
 
 Usage:

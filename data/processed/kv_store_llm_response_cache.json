@@ -194,5 +194,51 @@
     "create_time": 1796976637,
     "update_time": 1796976637,
     "_id": "mix:keywords:fbf3e796acf254bfa0db913f2640807c"
+  },
+  "mix:keywords:6153fef6931f4fccae858b9f21baee88": {
+    "return": "{\"high_level_keywords\": [\"certifications\", \"student\"], \"low_level_keywords\": []}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "what certifications does student have",
+    "queryparam": {
+      "mode": "mix",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 40,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": false
+    },
+    "create_time": 1796978771,
+    "update_time": 1796978771,
+    "_id": "mix:keywords:6153fef6931f4fccae858b9f21baee88"
+  },
+  "mix:query:401eee2a8edb5a72956a7d27f65d8aee": {
+    "return": "The student has the following certifications:\n\n- LangChain for LLM Application Development — DeepLearning.AI\n- Generative AI with Large Language Models — DeepLearning.AI & AWS on Coursera\n\n### References\n\n- [1] DELTA-X.pdf",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "what certifications does student have",
+    "queryparam": {
+      "answer_cache_version": "query-answer-cache-v2",
+      "mode": "mix",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 40,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "hl_keywords": "certifications, student",
+      "ll_keywords": "",
+      "user_prompt": "",
+      "enable_rerank": false,
+      "enable_content_headings": true,
+      "related_chunk_number": 5,
+      "kg_chunk_pick_method": "VECTOR"
+    },
+    "create_time": 1796978786,
+    "update_time": 1796978786,
+    "_id": "mix:query:401eee2a8edb5a72956a7d27f65d8aee"
   }
 }

@@ -176,7 +176,7 @@ class TestCliIntegration:
             sys,
             "argv",
             [
-                "raganything-parser",
+                "dms-using-rag-parser",
                 str(tmp_path / "dummy.pdf"),
                 "--parser",
                 "custom-cli",

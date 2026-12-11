@@ -66,7 +66,7 @@ def test_cli_can_disable_recursive_scan(monkeypatch, tmp_path):
         sys,
         "argv",
         [
-            "raganything.batch_parser",
+            "dms_using_rag.batch_parser",
             str(tmp_path / "docs"),
             "--output",
             str(tmp_path / "output"),
@@ -192,7 +192,7 @@ def test_incremental_ignores_corrupt_manifest(monkeypatch, tmp_path):
 
     batch_parser.process_batch([str(docs_dir)], str(output_dir), incremental=True)
 
-    manifest_path = output_dir / ".raganything_batch_manifest.json"
+    manifest_path = output_dir / ".dms_using_rag_batch_manifest.json"
     manifest_path.write_text("this is not valid json{", encoding="utf-8")
     fake_parser.processed_files.clear()
 
@@ -244,7 +244,7 @@ def test_incremental_dry_run_does_not_write_manifest(monkeypatch, tmp_path):
         [str(docs_dir)], str(output_dir), incremental=True, dry_run=True
     )
 
-    manifest_path = output_dir / ".raganything_batch_manifest.json"
+    manifest_path = output_dir / ".dms_using_rag_batch_manifest.json"
     assert not manifest_path.exists()
 
 

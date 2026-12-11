@@ -180,17 +180,17 @@ class TestMetricsCallback:
         assert m.metrics["documents_processed"] == 0
 
 
-class TestRAGAnythingIntegration:
+class TestDMSUsingRAGIntegration:
     def test_process_document_emits_callbacks(self, monkeypatch, tmp_path):
         pytest.importorskip("lightrag")
 
-        from src import RAGAnything, RAGAnythingConfig
+        from src import DMSUsingRAG, DMSUsingRAGConfig
         import src.indexing.vector_indexer as processor_module
         import asyncio
 
-        config = RAGAnythingConfig()
+        config = DMSUsingRAGConfig()
         config.parser_output_dir = str(tmp_path)
-        rag = RAGAnything(config=config)
+        rag = DMSUsingRAG(config=config)
         cb = RecordingCallback()
         rag.callback_manager.register(cb)
 
@@ -255,15 +255,15 @@ class TestRAGAnythingIntegration:
     def test_query_emits_callbacks(self, monkeypatch):
         pytest.importorskip("lightrag")
 
-        from src import RAGAnything, RAGAnythingConfig
+        from src import DMSUsingRAG, DMSUsingRAGConfig
         import asyncio
 
         class FakeLightRAG:
             async def aquery(self, query, param, system_prompt=None):
                 return "answer"
 
-        config = RAGAnythingConfig()
-        rag = RAGAnything(config=config)
+        config = DMSUsingRAGConfig()
+        rag = DMSUsingRAG(config=config)
         rag.lightrag = FakeLightRAG()
 
         cb = RecordingCallback()

@@ -7,7 +7,7 @@ from .config import (
     DEFAULT_ENV_PATH,
     DocStatus,
     PROJECT_ROOT,
-    RAGAnythingConfig,
+    DMSUsingRAGConfig,
     load_config,
     load_yaml_config,
 )
@@ -19,7 +19,7 @@ __all__ = [
     "DEFAULT_CONFIG_PATH",
     "DEFAULT_ENV_PATH",
     "DocStatus",
-    "RAGAnythingConfig",
+    "DMSUsingRAGConfig",
     "load_yaml_config",
     "load_config",
 ]

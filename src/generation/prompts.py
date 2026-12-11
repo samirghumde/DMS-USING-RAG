@@ -790,7 +790,7 @@ def register_prompt_language(language_code: str, prompts: Dict[str, Any]) -> Non
     Args:
         language_code: ISO 639-1 language code (e.g., "zh", "ja", "ko").
         prompts: Dictionary of prompt templates, using the same keys as
-                 :data:`raganything.prompt.PROMPTS`.
+                 :data:`dms_using_rag.prompt.PROMPTS`.
 
     Example::
 

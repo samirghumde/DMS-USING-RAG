@@ -35,7 +35,7 @@ from tqdm import tqdm
 
 if TYPE_CHECKING:
     from PIL import Image
-    from src.utils.config import RAGAnythingConfig
+    from src.utils.config import DMSUsingRAGConfig
 
 logger = logging.getLogger(__name__)
 
@@ -87,8 +87,8 @@ def public_url_for_local_path(
 
 def attach_public_media_urls(item: dict) -> None:
     """
-    If ``RAGANYTHING_PUBLIC_ASSET_BASE_URL`` and
-    ``RAGANYTHING_PUBLIC_ASSET_STRIP_PREFIX`` are both set, add
+    If ``DMS_USING_RAG_PUBLIC_ASSET_BASE_URL`` and
+    ``DMS_USING_RAG_PUBLIC_ASSET_STRIP_PREFIX`` are both set, add
     ``<field>_public_url`` for each non-empty media path field.
 
     Existing ``img_path`` / ``table_img_path`` / ``equation_img_path`` values
@@ -97,8 +97,8 @@ def attach_public_media_urls(item: dict) -> None:
     If only one of the two env vars is set, the function logs a single
     warning and returns without mutating ``item``.
     """
-    base = os.environ.get("RAGANYTHING_PUBLIC_ASSET_BASE_URL", "").strip()
-    strip = os.environ.get("RAGANYTHING_PUBLIC_ASSET_STRIP_PREFIX", "").strip()
+    base = os.environ.get("DMS_USING_RAG_PUBLIC_ASSET_BASE_URL", "").strip()
+    strip = os.environ.get("DMS_USING_RAG_PUBLIC_ASSET_STRIP_PREFIX", "").strip()
 
     if not base and not strip:
         _MISCONFIG_WARNED.clear()
@@ -106,8 +106,8 @@ def attach_public_media_urls(item: dict) -> None:
     if base and not strip:
         if "base_only" not in _MISCONFIG_WARNED:
             logger.warning(
-                "RAGANYTHING_PUBLIC_ASSET_BASE_URL is set but "
-                "RAGANYTHING_PUBLIC_ASSET_STRIP_PREFIX is not; "
+                "DMS_USING_RAG_PUBLIC_ASSET_BASE_URL is set but "
+                "DMS_USING_RAG_PUBLIC_ASSET_STRIP_PREFIX is not; "
                 "skipping public URL attachment."
             )
             _MISCONFIG_WARNED.add("base_only")
@@ -115,8 +115,8 @@ def attach_public_media_urls(item: dict) -> None:
     if strip and not base:
         if "strip_only" not in _MISCONFIG_WARNED:
             logger.warning(
-                "RAGANYTHING_PUBLIC_ASSET_STRIP_PREFIX is set but "
-                "RAGANYTHING_PUBLIC_ASSET_BASE_URL is not; "
+                "DMS_USING_RAG_PUBLIC_ASSET_STRIP_PREFIX is set but "
+                "DMS_USING_RAG_PUBLIC_ASSET_BASE_URL is not; "
                 "skipping public URL attachment."
             )
             _MISCONFIG_WARNED.add("strip_only")
@@ -193,7 +193,7 @@ def convert_mineru_content_list_v2(
     *,
     include_layout_blocks: bool = False,
 ) -> list[dict[str, Any]]:
-    """Convert MinerU's page-grouped v2 output to RAG-Anything's flat schema.
+    """Convert MinerU's page-grouped v2 output to DMS USING RAG's flat schema.
 
     Args:
         payload: Parsed JSON value. The v2 schema is ``list[list[dict]]``.
@@ -203,7 +203,7 @@ def convert_mineru_content_list_v2(
             document content.
 
     Returns:
-        A flat list compatible with :func:`raganything.utils.separate_content`.
+        A flat list compatible with :func:`dms_using_rag.utils.separate_content`.
 
     Raises:
         MineruContentListV2Error: If the top-level shape is not a valid v2
@@ -822,8 +822,8 @@ def enrich_content_list_with_docx_equations(
     ----------
     content_list:
         A list of MinerU-compatible content blocks as produced by
-        :class:`raganything.parser.MineruParser` or
-        :class:`raganything.parser.DoclingParser`. The list is *not* mutated;
+        :class:`dms_using_rag.parser.MineruParser` or
+        :class:`dms_using_rag.parser.DoclingParser`. The list is *not* mutated;
         a new list is returned.
     docx_path:
         Path to the original ``.docx`` source.
@@ -1811,7 +1811,7 @@ _MINERU_KNOWN_FAILURES: Tuple[Tuple[str, str], ...] = (
         "Office documents (.xls, .xlsx, .doc, .docx, .ppt, .pptx) trigger this most often\n"
         "because they are converted to text-based PDFs, which always take MinerU's pdftext\n"
         "path. As an immediate workaround for those formats, the Docling parser reads them\n"
-        'natively without going through MinerU: RAGAnythingConfig(parser="docling").',
+        'natively without going through MinerU: DMSUsingRAGConfig(parser="docling").',
     ),
 )
 
@@ -2819,7 +2819,7 @@ class MineruParser(Parser):
             return input_path, output_dir, input_path.stem, None
 
         path_hash = cls._mineru_safe_path_hash(hash_source)
-        temp_dir = Path(tempfile.mkdtemp(prefix="raganything_mineru_"))
+        temp_dir = Path(tempfile.mkdtemp(prefix="dms_using_rag_mineru_"))
 
         mineru_input_path = input_path
         if input_is_unsafe:
@@ -4682,7 +4682,7 @@ _CUSTOM_PARSERS: Dict[str, type] = {}
 
 
 def register_parser(name: str, parser_class: type) -> None:
-    """Register a custom parser class for use with RAGAnything.
+    """Register a custom parser class for use with DMSUsingRAG.
 
     This enables the Bring-Your-Own-Parser pattern: users can integrate
     any document parser (e.g., Marker, Unstructured, Surya) by subclassing
@@ -4882,7 +4882,7 @@ def main():
         help=(
             "Parser selection. Built-ins: mineru, docling, paddleocr. "
             "Custom parsers registered via register_parser() in the same "
-            "Python process are also accepted when you integrate RAGAnything "
+            "Python process are also accepted when you integrate DMSUsingRAG "
             "as a library. The standalone CLI itself only sees parsers that "
             "have already been registered in this process."
         ),
@@ -5162,7 +5162,7 @@ class BatchParser:
     @staticmethod
     def _manifest_path(output_dir: str) -> Path:
         """Return the incremental processing manifest path."""
-        return Path(output_dir) / ".raganything_batch_manifest.json"
+        return Path(output_dir) / ".dms_using_rag_batch_manifest.json"
 
     def _load_incremental_manifest(
         self, output_dir: str
@@ -5205,7 +5205,7 @@ class BatchParser:
         # writing to the same output_dir clobber each other's half-written temp.
         fd, temp_name = tempfile.mkstemp(
             dir=str(manifest_path.parent),
-            prefix=".raganything_batch_manifest.",
+            prefix=".dms_using_rag_batch_manifest.",
             suffix=".tmp",
         )
         temp_path = Path(temp_name)
@@ -5561,10 +5561,10 @@ def batch_main():
 
 
 class BatchMixin:
-    """BatchMixin class containing batch processing functionality for RAGAnything"""
+    """BatchMixin class containing batch processing functionality for DMSUsingRAG"""
 
-    # Type hints for mixin attributes (will be available when mixed into RAGAnything)
-    config: "RAGAnythingConfig"
+    # Type hints for mixin attributes (will be available when mixed into DMSUsingRAG)
+    config: "DMSUsingRAGConfig"
     logger: logging.Logger
 
     # Type hints for methods that will be available from other mixins

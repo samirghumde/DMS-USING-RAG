@@ -2,7 +2,7 @@
 """
 Tests for MinerU failure diagnosis (issue #304).
 
-When MinerU crashes inside its own subprocess, RAG-Anything can only see the
+When MinerU crashes inside its own subprocess, DMS USING RAG can only see the
 stderr lines it printed. For known dependency incompatibilities we translate
 those opaque tracebacks into actionable remediation advice.
 

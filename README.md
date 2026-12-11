@@ -1,6 +1,6 @@
-# DOCUMENT MANAGEMNET SYSTEM RAG
+# DMS USING RAG
 
-A modular vector + knowledge-graph multimodal RAG system built on RAG-Anything and LightRAG.
+A modular vector + knowledge-graph multimodal Document Management System (**DMS USING RAG**).
 
 ## Project Structure
 
@@ -54,15 +54,15 @@ A modular vector + knowledge-graph multimodal RAG system built on RAG-Anything a
 
 3. **Ingest & Query via CLI**
    ```bash
-   python -m src.api.app --input data/raw/RAG-Anything_Technical_Guide.pdf --query "What parsers are supported?" --mode hybrid
+   python -m src.api.app --input data/raw/sample.pdf --query "What parsers are supported?" --mode hybrid
    ```
 
-4. **Launch FastAPI Backend or LightRAG WebUI**
+4. **Launch FastAPI Backend or DMS USING RAG WebUI**
    ```bash
    # FastAPI endpoints (/health, /ingest, /query)
    python -m src.api.app --api --port 8000
 
-   # LightRAG API & WebUI console
+   # DMS USING RAG API & WebUI console
    python -m src.api.app --server --port 9621
    ```
 

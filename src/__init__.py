@@ -38,16 +38,16 @@ from .ingestion.loader import (
     register_parser,
     unregister_parser,
 )
-from .retrieval.hybrid_fusion import RAGAnything
-from .utils.config import RAGAnythingConfig, load_config
+from .retrieval.hybrid_fusion import DMSUsingRAG
+from .utils.config import DMSUsingRAGConfig, load_config
 
 __version__ = "1.4.1"
 __author__ = "samirghumde"
 __url__ = "https://github.com/samirghumde/DMS-USING-RAG"
 
 __all__ = [
-    "RAGAnything",
-    "RAGAnythingConfig",
+    "DMSUsingRAG",
+    "DMSUsingRAGConfig",
     "Parser",
     "load_config",
     "register_parser",

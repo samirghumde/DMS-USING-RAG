@@ -12,11 +12,11 @@ def test_batch_parser_uses_paddleocr_parser():
     assert batch_parser.parser.__class__.__name__ == "PaddleOCRParser"
 
 
-def test_raganything_initializes_selected_parser(monkeypatch, tmp_path):
+def test_dms_using_rag_initializes_selected_parser(monkeypatch, tmp_path):
     pytest.importorskip("lightrag")
 
     import src.retrieval.hybrid_fusion as rag_module
-    from src.utils.config import RAGAnythingConfig
+    from src.utils.config import DMSUsingRAGConfig
 
     class StubParser:
         def check_installation(self):
@@ -31,11 +31,11 @@ def test_raganything_initializes_selected_parser(monkeypatch, tmp_path):
     monkeypatch.setattr(rag_module, "get_parser", fake_get_parser)
     monkeypatch.setattr(rag_module.atexit, "register", lambda *args, **kwargs: None)
 
-    config = RAGAnythingConfig(
+    config = DMSUsingRAGConfig(
         working_dir=str(tmp_path / "rag_workdir"),
         parser="paddleocr",
     )
-    rag = rag_module.RAGAnything(config=config)
+    rag = rag_module.DMSUsingRAG(config=config)
 
     assert captured["parser_name"] == "paddleocr"
     assert isinstance(rag.doc_parser, StubParser)
