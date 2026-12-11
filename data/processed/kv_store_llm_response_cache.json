@@ -1,0 +1,198 @@
+{
+  "hybrid:keywords:75e4cd82813de8677bf7dfd293fb7a5b": {
+    "return": "{\"high_level_keywords\": [\"Samir\", \"projects\", \"technical skills\"], \"low_level_keywords\": []}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "What projects and technical skills does Samir have?",
+    "queryparam": {
+      "mode": "hybrid",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 20,
+      "chunk_top_k": 10,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1796971399,
+    "update_time": 1796971399,
+    "_id": "hybrid:keywords:75e4cd82813de8677bf7dfd293fb7a5b"
+  },
+  "hybrid:query:d3e4f3c3f2f2a5e91df00e3102c86735": {
+    "return": "### References\n- [1] Document Title One\n\nSamir P. Ghumde has several projects and technical skills as detailed in his profile:\n\n#### Projects\n- **AI-Powered Multimodal Document Intelligence System (RAG-based):**\n  - Engaged in creating a multimodal document ingestion pipeline to parse various file formats like PDFs, DOCX, PPTX, images, and spreadsheets.\n  - Developed dual knowledge graphs using entity-relation extraction and multimodal processing to capture contextual relationships across documents.\n  - Implemented embedding-based vector storage and hybrid retrieval combining semantic similarity search with knowledge graph navigation.\n  - Integrated Redis caching and LLM-based query processing for delivering context-aware responses from multiple documents.\n\n- **Agridost – AI-Powered Smart Agriculture Android Application:**\n  - Developed an Android application using Java and XML, integrating modules such as weather forecasting, soil health analysis, and irrigation recommendation.\n  - Integrated REST APIs and government data sources for agricultural market prices, weather updates, and government schemes.\n  - Implemented ML-based crop disease and pest detection with automated fertilizer recommendations.\n  - Developed multilingual interfaces, farmer community, agricultural trading modules, and disease alert functionality.\n\n- **Survival Analysis of KRAS G12C Patients using Cox Proportional Hazards Model:**\n  - Conducted a healthcare analytics project evaluating clinical survival factors across 1,000+ KRAS G12C lung cancer patient records.\n  - Performed exploratory data analysis (EDA), data cleaning, feature engineering, and log-rank tests using Python and Lifelines.\n  - Built a Cox Proportional Hazards model to identify statistically significant covariates and interpreted hazard ratios for clinical decision support.\n  - Delivered an interactive Power BI dashboard to visualize survival curves and risk stratification trends for stakeholders.\n\n#### Technical Skills\n- Programming & Backend: Java, Python, JavaScript, SQL, FastAPI, Node.js, React.js, REST APIs.\n- AI / LLM Engineering: Large Language Models (LLMs), RAG, LangChain, AI Agents.\n- Machine Learning & Analytics: Supervised/Unsupervised Learning, Feature Engineering, Scikit-learn, Lifelines, Pandas, NumPy.\n- Databases & Vector Search: Vector Databases (ChromaDB), MongoDB, PostgreSQL, Redis.\n- Tools & DevOps: Git, GitHub, Docker, AWS, Postman, Power BI, Tableau.",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "What projects and technical skills does Samir have?",
+    "queryparam": {
+      "answer_cache_version": "query-answer-cache-v2",
+      "mode": "hybrid",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 20,
+      "chunk_top_k": 10,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "hl_keywords": "Samir, projects, technical skills",
+      "ll_keywords": "",
+      "user_prompt": "",
+      "enable_rerank": true,
+      "enable_content_headings": true,
+      "related_chunk_number": 5,
+      "kg_chunk_pick_method": "VECTOR"
+    },
+    "create_time": 1796971432,
+    "update_time": 1796971432,
+    "_id": "hybrid:query:d3e4f3c3f2f2a5e91df00e3102c86735"
+  },
+  "mix:keywords:a646b2fd11c39587237648c362c16475": {
+    "return": "{\"high_level_keywords\": [\"school\"], \"low_level_keywords\": []}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "school studied from",
+    "queryparam": {
+      "mode": "mix",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 40,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1796973112,
+    "update_time": 1796973112,
+    "_id": "mix:keywords:a646b2fd11c39587237648c362c16475"
+  },
+  "mix:keywords:801bfb5d286b8da68e3aa8cd8c0fc678": {
+    "return": "{\"high_level_keywords\": [\"link\"], \"low_level_keywords\": [\"link\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "what is this linkden link",
+    "queryparam": {
+      "mode": "mix",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 40,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1796973881,
+    "update_time": 1796973881,
+    "_id": "mix:keywords:801bfb5d286b8da68e3aa8cd8c0fc678"
+  },
+  "mix:keywords:a9de3b685ab810bb0d311203e28a3ecb": {
+    "return": "{\"high_level_keywords\": [\"programming\", \"platform\"], \"low_level_keywords\": [\"resume\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "programming platform in resume",
+    "queryparam": {
+      "mode": "mix",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 40,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1796974497,
+    "update_time": 1796974497,
+    "_id": "mix:keywords:a9de3b685ab810bb0d311203e28a3ecb"
+  },
+  "default:extract:ca88212cd67ad0a1e6812a30739ab826": {
+    "return": "entity<|#|>LangChain for LLM Application Development<|#|>Content<|#|>In-depth guide to building applications using Large Language Models\nentity<|#|>Generative AI with Large Language Models<|#|>Content<|#|>Comprehensive course covering the use of Large Language Models in generating AI content\nrelation<|#|>LangChain for LLM Application Development<|#|>Generative AI with Large Language Models<|#|>PartOfCourse<|#|>This course is part of the comprehensive course covering the use of Large Language Models in generating AI content\n<|COMPLETE|>",
+    "cache_type": "extract",
+    "chunk_id": "doc-95ae55bd32cb7667e27b1cf5832c869b-chunk-001",
+    "original_prompt": "---Task---\nExtract entities and relationships from the `---Input Text---` section below.\n\n---Instructions---\n1. **Strict Adherence to Format:** Strictly adhere to all format requirements for entity and relationship lists, including output order, field delimiters, and proper noun handling, as specified in the system prompt.\n2. **Quantity Limits:** In this response, output at most 100 total rows and at most 40 entity rows. Output fewer rows if fewer high-value items are present. Only output relationship rows whose source and target entities are both included in this response.\n3. **Output Content Only:** Output *only* the extracted list of entities and relationships. Do not include any introductory or concluding remarks, explanations, or additional text before or after the list.\n4. **Completion Signal:** Output `<|COMPLETE|>` as the final line after all relevant entities and relationships have been extracted and presented. If the row limit is reached, output `<|COMPLETE|>` immediately after the last allowed row.\n5. **Output Language:** Ensure the output language is English. Proper nouns (e.g., personal names, place names, organization names) must be kept in their original language and not translated.\n\n---Input Text---\n```\nLangChain for LLM Application Development — DeepLearning.AI \n         2. Generative AI with Large Language Models —DeepLearning.AI & AWS on Coursera\n```\n\n---Output---\n---Role---\nYou are a Knowledge Graph Specialist responsible for extracting entities and relationships from the `---Input Text---` section of user prompt.\n\n---Instructions---\n1. **Entity Extraction:**\n  - Identify clearly defined and meaningful entities only in the current user prompt's fenced `---Input Text---` section.\n  - For each entity, extract:\n    - `entity_name`: The name of the entity. If the entity name is case-insensitive, capitalize the first letter of each significant word (title case). Ensure **consistent naming** across the entire extraction process.\n    - `entity_type`: Categorize the entity using the type guidance provided in the `---Entity Types---` section below. If none of the provided entity types apply, classify it as `Other`.\n    - `entity_description`: Provide a concise yet comprehensive description of the entity's attributes and activities, based *solely* on the information present in the input text.\n\n2. **Relationship Extraction:**\n  - Identify direct, clearly stated, and meaningful relationships between previously extracted entities.\n  - If a single statement describes a relationship involving more than two entities, decompose it into multiple binary relationships.\n  - For each binary relationship, extract:\n    - `source_entity`: The name of the source entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n    - `target_entity`: The name of the target entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n    - `relationship_keywords`: One or more high-level keywords summarizing the relationship. Multiple keywords within this field must be separated by a comma `,`. **DO NOT use `<|#|>` for separating multiple keywords within this field.**\n    - `relationship_description`: A concise explanation of the nature of the relationship between the source and target entities.\n\n3. **Record Types:**\n  - `entity` is used only for entity rows and those rows always contain exactly 4 tuple parts total.\n  - `relation` is used only for relationship rows and those rows always contain exactly 5 tuple parts total.\n  - A row with two entity names plus relationship keywords and a relationship description must start with `relation`, never `entity`.\n  - After the last entity row, switch prefixes to `relation` for every relationship row.\n\n4. **Output Format:**\n  - Entity row: `entity<|#|>entity_name<|#|>entity_type<|#|>entity_description`\n  - Relation row: `relation<|#|>source_entity<|#|>target_entity<|#|>relationship_keywords<|#|>relationship_description`\n  - Wrong: `entity<|#|><source_entity><|#|><target_entity><|#|><relationship_keywords><|#|><relationship_description>`\n  - Correct: `relation<|#|><source_entity><|#|><target_entity><|#|><relationship_keywords><|#|><relationship_description>`\n\n5. **Delimiter Usage:**\n  - The `<|#|>` is a complete, atomic marker and **must not be filled with content**. It serves strictly as a field separator.\n  - Incorrect: `entity<|#|><entity_name><|entity_type|><entity_description>`\n  - Correct: `entity<|#|><entity_name><|#|><entity_type><|#|><entity_description>`\n\n6. **Output Order & Deduplication:**\n  - Output all extracted entities first, followed by all extracted relationships.\n  - Output at most 100 total rows across entities and relationships in this response.\n  - Output at most 40 entity rows in this response.\n  - Output fewer rows if fewer high-value items are present. Do not try to fill the limit.\n  - Only output relationship rows whose source and target entities are both included in the selected entity rows for this response.\n  - If the limit is reached, stop adding new rows immediately and output `<|COMPLETE|>`.\n  - Treat all relationships as **undirected** unless explicitly stated otherwise. Swapping the source and target entities for an undirected relationship does not constitute a new relationship.\n  - Avoid outputting duplicate relationships.\n  - Within the list of relationships, output the relationships that are **most significant** to the core meaning of the input text first.\n\n7. **Context & Language:**\n  - If the user prompt contains a `---Section Context---` section, it gives the document's section hierarchy (e.g. `h1 → h2 → h3`) that the input text belongs to. Use it **only as background** to disambiguate references and ground entity and relationship descriptions in the correct context. **Do NOT** extract entities or relationships from the section heading text itself, and do not mention the headings unless they also appear in the input text.\n  - Ensure all entity names and descriptions are written in the **third person**.\n  - Explicitly name the subject or object; **avoid using pronouns** such as `this article`, `this paper`, `our company`, `I`, `you`, and `he/she`.\n  - The entire output (entity names, keywords, and descriptions) must be written in `English`.\n  - Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n8. **Output Format Template Safety:**\n  - The `---Output Format Template---` section contains output format templates only. It is never source text.\n  - Do not extract, infer, or copy entities or relationships from the output format template.\n  - Angle-bracket tokens such as `<entity_name>` are placeholders. Replace them with values extracted from the current `---Input Text---` section and never output the placeholders literally.\n\n9. **Completion Signal:** Output the literal string `<|COMPLETE|>` only after all entities and relationships have been completely extracted and outputted.\n\n---Entity Types---\nClassify each entity using one of the following types. If no type fits, use `Other`.\n\n- Person: Human individuals, real or fictional\n- Creature: Non-human living beings (animals, mythical beings, etc.)\n- Organization: Companies, institutions, government bodies, groups\n- Location: Geographic places (cities, countries, buildings, regions)\n- Event: Occurrences, incidents, ceremonies, meetings\n- Concept: Abstract ideas, theories, principles, beliefs\n- Method: Procedures, techniques, algorithms, workflows\n- Content: Creative or informational works (books, articles, films, reports)\n- Data: Quantitative or structured information (statistics, datasets, measurements)\n- Artifact: Physical or digital objects created by humans (tools, software, devices)\n- NaturalObject: Natural non-living objects (minerals, celestial bodies, chemical compounds)\n\n---Output Format Template---\nThe following content is an output format template only. It is not source text and must never be used as extraction content.\n\nentity<|#|><entity_name><|#|><entity_type><|#|><entity_description>\nrelation<|#|><source_entity><|#|><target_entity><|#|><relationship_keywords><|#|><relationship_description>\n<|COMPLETE|>",
+    "queryparam": null,
+    "create_time": 1796976359,
+    "update_time": 1796976359,
+    "_id": "default:extract:ca88212cd67ad0a1e6812a30739ab826"
+  },
+  "mix:keywords:3b0405496532b75a4507218e877d8826": {
+    "return": "{\"high_level_keywords\": [\"candidate\"], \"low_level_keywords\": []}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "what is the name of candidate",
+    "queryparam": {
+      "mode": "mix",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 40,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1796976451,
+    "update_time": 1796976451,
+    "_id": "mix:keywords:3b0405496532b75a4507218e877d8826"
+  },
+  "mix:keywords:3fc4ab3d42f68e91339f58a8269c3f5b": {
+    "return": "{\"high_level_keywords\": [\"AGridost\"], \"low_level_keywords\": [\"project\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "what are details given about AGridost project",
+    "queryparam": {
+      "mode": "mix",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 40,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1796976556,
+    "update_time": 1796976556,
+    "_id": "mix:keywords:3fc4ab3d42f68e91339f58a8269c3f5b"
+  },
+  "mix:keywords:8d0b68373f99a0a951e69a74d5f96ec4": {
+    "return": "{\"high_level_keywords\": [\"student\"], \"low_level_keywords\": []}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "how is student",
+    "queryparam": {
+      "mode": "mix",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 40,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1796976599,
+    "update_time": 1796976599,
+    "_id": "mix:keywords:8d0b68373f99a0a951e69a74d5f96ec4"
+  },
+  "mix:keywords:fbf3e796acf254bfa0db913f2640807c": {
+    "return": "{\"high_level_keywords\": [\"samir ghumde\", \"cloud\"], \"low_level_keywords\": []}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "does samir ghumde has any skills abouts cloud",
+    "queryparam": {
+      "mode": "mix",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 40,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1796976637,
+    "update_time": 1796976637,
+    "_id": "mix:keywords:fbf3e796acf254bfa0db913f2640807c"
+  }
+}

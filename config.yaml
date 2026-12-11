@@ -1,0 +1,50 @@
+# Hybrid Multimodal RAG Configuration
+
+paths:
+  raw_dir: "./data/raw"
+  processed_dir: "./data/processed"
+  parsed_output_dir: "./data/processed/output"
+  eval_datasets_dir: "./eval/datasets"
+
+ingestion:
+  parser: "mineru"              # mineru | docling | paddleocr
+  parse_method: "auto"          # auto | ocr | txt
+  max_concurrent_files: 1
+  recursive: true
+
+chunking:
+  chunk_size: 800
+  chunk_overlap: 80
+
+retrieval:
+  mode: "hybrid"                # hybrid | local | global | naive
+  top_k: 20
+  graph_traversal_depth: 2
+
+multimodal:
+  enable_image: true
+  enable_table: true
+  enable_equation: true
+  enable_audio: false
+  enable_video: false
+
+context:
+  window: 1
+  mode: "page"
+  max_tokens: 2000
+  include_headers: true
+  include_captions: true
+
+models:
+  llm_binding: "ollama"         # ollama | openai
+  llm_model: "qwen2.5:3b"
+  vision_model: "qwen2.5:3b"
+  llm_host: "http://localhost:11434"
+  embedding_binding: "ollama"   # ollama | openai
+  embedding_model: "bge-m3:latest"
+  embedding_dim: 1024
+  embedding_host: "http://localhost:11434"
+
+server:
+  host: "0.0.0.0"
+  port: 9621

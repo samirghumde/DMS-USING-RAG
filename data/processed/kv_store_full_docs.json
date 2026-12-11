@@ -1,0 +1,21 @@
+{
+  "doc-95ae55bd32cb7667e27b1cf5832c869b": {
+    "content": "SAMIR P. GHUMDE  \n+91 7796458430 | shyamghumde12@gmail.com| Pune, Maharashtra | linkedin.com/in/samir-ghumde| github.com/samirghumde \nSummary \n Computer Engineering student specializing in AI/ML Engineering, LLM Application Development, and  \n RAG Architectures. Hands-on experience developing end-to-end full-stack analytics platforms, vector  \n search capabilities, and custom ML pipelines in Python, FastAPI, and LangChain. Skilled  in software  \n design, backend optimization, and building secure, data-driven applications \nTechnical Skills \nProgramming & Backend: Java, Python, JavaScript, SQL, FastAPI, Node.js, React.js, REST APIs. \n AI / LLM Engineering: Large Language Models (LLMs), RAG, LangChain, AI Agents. \nMachine Learning & Analytics:  Supervised/Unsupervised Learning, Feature \nEngineering, Scikit-learn, Lifelines, Pandas, NumPy. \n Databases & Vector Search: Vector Databases (ChromaDB), MongoDB, PostgreSQL, Redis \nTools & DevOps: Git, GitHub, Docker, AWS, Postman, Power BI, Tableau. \nProjects \nAI-Powered Multimodal Document Intelligence System (RAG-based): \n•Engineered a multimodal document ingestion pipeline to parse PDFs, DOCX, PPTX, images, and \nspreadsheets, extracting text, tables, images, and structured content. \n•Built dual knowledge graphs using entity-relation extraction and multimodal processing to capture \ncontextual relationships across documents. \n•Implemented embedding-based vector storage and hybrid retrieval combining semantic similarity search \nwith knowledge graph navigation. \n•Integrated Redis caching and LLM-based query processing to deliver context-aware responses from \nmultiple documents.       \n          Agridost – AI-Powered Smart Agriculture Android Application\n•Engineered an Android application using Java and XML, integrating weather forecasting, soil health \nanalysis, and irrigation recommendation modules. \n•Integrated REST APIs and government data sources for agricultural market prices, weather updates, and \ngovernment schemes. \n•Implemented ML-based crop disease and pest detection with automated fertilizer recommendations. \n•Developed multilingual interfaces, farmer community, agricultural trading modules, and disease alert \nfunctionality. \n          Survival Analysis of KRAS G12C Patients using Cox Proportional Hazards Model\n•Collaborated on a healthcare analytics project evaluating clinical survival factors across 1,000+ KRAS \nG12C lung cancer patient records.\n•Performed exploratory data analysis (EDA), data cleaning, feature engineering, and log-rank tests using \nPython and Lifelines.\n•Built a Cox Proportional Hazards model to identify statistically signiﬁcant covariates and interpreted \nhazard ratios for clinical decision support.\n•Delivered an interactive Power BI dashboard to visualize survival curves and risk stratiﬁcation trends for \nstakeholders.  \nEducation \nInternational Institute of Information Technology, Pune                  August 2023 – Ongoing \n B.E. in Computer Engineering (SGPA:9.61). \nDr. B. R. Ambedkar Junior College, Wardha, Maharashtra.           June 2021 – May 2023            \n HSC (Class XII) in Computer Science (75.5%), CET:94.6 percentile \nMount Carmel Convent School, Wardha, Maharashtra                 June 2011 – June 2021 \n Primary-Secondary Education (CBSE: 86.0%). \nCertifications \n         1. LangChain for LLM Application Development — DeepLearning.AI \n         2. Generative AI with Large Language Models —DeepLearning.AI & AWS on Coursera\n",
+    "file_path": "DELTA-X.pdf",
+    "parse_format": "raw",
+    "parse_engine": "legacy",
+    "process_options": "F",
+    "chunk_options": {
+      "chunk_token_size": 800,
+      "fixed_token": {
+        "split_by_character": null,
+        "split_by_character_only": false,
+        "chunk_overlap_token_size": 80
+      }
+    },
+    "create_time": 1796976343,
+    "update_time": 1796976343,
+    "_id": "doc-95ae55bd32cb7667e27b1cf5832c869b",
+    "content_hash": "1a1dead48157ee3ff55b6a202642af26"
+  }
+}

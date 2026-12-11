@@ -1,0 +1,42 @@
+{
+  "doc-95ae55bd32cb7667e27b1cf5832c869b": {
+    "status": "processed",
+    "content_summary": "SAMIR P. GHUMDE  \n+91 7796458430 | shyamghumde12@gmail.com| Pune, Maharashtra | linkedin.com/in/samir-ghumde| github.com/samirghumde \nSummary \n Computer Engineering student specializing in AI/ML Engineering, LLM Application Development, and  \n RAG Ar...",
+    "content_length": 3470,
+    "created_at": "2026-12-11T08:05:43.681724+00:00",
+    "updated_at": "2026-12-11T08:06:47.355140+00:00",
+    "file_path": "DELTA-X.pdf",
+    "track_id": "upload_20261211_133543_2b44ef9e",
+    "content_hash": "1a1dead48157ee3ff55b6a202642af26",
+    "metadata": {
+      "process_options": "F",
+      "source_file": "DELTA-X.pdf",
+      "parse_start_time": 1796976343,
+      "parse_end_time": 1796976343,
+      "parse_format": "raw",
+      "parse_engine": "legacy",
+      "analyzing_start_time": 1796976343,
+      "analyzing_stage_skipped": true,
+      "kg_write_state": "graph_mutation_started",
+      "process_start_time": 1796976343,
+      "process_end_time": 1796976407,
+      "chunk_method": "fixed_token",
+      "chunk_opts": "size=800, split_only=False, overlap=80",
+      "llm_truncation": {
+        "events": 1,
+        "affected": 1,
+        "stages": {
+          "initial": 1
+        },
+        "samples": [
+          "doc-95ae55bd32cb7667e27b1cf5832c869b-chunk-000"
+        ]
+      }
+    },
+    "chunks_count": 2,
+    "chunks_list": [
+      "doc-95ae55bd32cb7667e27b1cf5832c869b-chunk-000",
+      "doc-95ae55bd32cb7667e27b1cf5832c869b-chunk-001"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "dataset_name": "hybrid_rag_sample_qa",
+  "description": "Sample Q&A pairs for testing vector, graph, and multi-hop hybrid retrieval.",
+  "results": [
+    {
+      "id": "qa-001",
+      "query_type": "hybrid_multimodal",
+      "question": "What parser backends does RAG-Anything support for document ingestion?",
+      "expected_answer": "RAG-Anything supports MinerU, Docling, and PaddleOCR parsers, as well as custom registered parsers.",
+      "generated_answer": "",
+      "evidence_pages": [],
+      "evidence_sources": ["RAG-Anything_Technical_Guide.pdf"]
+    },
+    {
+      "id": "qa-002",
+      "query_type": "multi_hop_graph",
+      "question": "How do text chunks and multimodal entities connect in the hybrid knowledge graph?",
+      "expected_answer": "Text chunks and extracted multimodal entities share chunk IDs and entity relationships stored across vector embeddings and the knowledge graph.",
+      "generated_answer": "",
+      "evidence_pages": [],
+      "evidence_sources": ["README.md"]
+    }
+  ]
+}
